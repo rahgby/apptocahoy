@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Que Toca Hoy?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-left">
+      <p class="eyebrow">Actividades Calificadas</p>
+      <p class="today-date" id="todayDate">—</p>
+      <p class="cycle-status" id="cycleStatus">Cargando…</p>
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+    <div class="stamp">
+      <span class="label">Semana</span>
+      <span class="num" id="stampWeek">–</span>
+      <span class="range" id="stampRange">– / –</span>
+    </div>
+  </div>
+
+  <div class="section-title-uno">
+    <h2>Esta semana</h2>
+    <span class="tag" id="thisWeekTag">SEM –</span>
+  </div>
+  <p class="section-sub" id="thisWeekSub"></p>
+  <div class="cards" id="thisWeekCards"></div>
+
+  <div class="section-title">
+    <h2>Próxima semana</h2>
+    <span class="tag" id="nextWeekTag">SEM –</span>
+  </div>
+  <p class="section-sub" id="nextWeekSub"></p>
+  <div class="cards" id="nextWeekCards"></div>
+
+  <div class="toggle-row">
+    <button class="toggle-btn" id="toggleGanttBtn" onclick="toggleGantt()">
+      <span id="toggleGanttLabel">Ver cronograma completo</span>
+      <svg id="toggleGanttIcon" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <div id="ganttSection" style="display:none;">
+    <div class="section-title">
+      <h2>Cronograma completo</h2>
+      <span class="tag">18 semanas</span>
+    </div>
+    <div class="gantt-wrap">
+      <div class="gantt" id="ganttGrid"></div>
+      <div class="legend" id="legendBox"></div>
+    </div>
+  </div>
+
+  <footer>Ciclo 2026-II</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
