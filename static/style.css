@@ -221,6 +221,13 @@
     margin-top:50px;
     letter-spacing:.03em;
   }
+
+  .upload{margin-top:28px; padding:20px; border:1px solid var(--line); background:var(--panel);}
+.upload h2{font-family:'Fraunces',serif; font-weight:500; font-size:17px; margin:0 0 14px;}
+.upload input[type=text]{padding:8px 10px; border:1px solid var(--line); margin-right:8px; font-family:inherit;}
+.upload button{padding:8px 14px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; font-family:inherit; margin:4px 6px 4px 0;}
+.upload button#btnIcs, .upload button#btnReset{background:none; color:var(--accent);}
+.upload-msg{margin:10px 0 0; font-size:13px; color:var(--ink-dim);}
  
   @media(max-width:600px){
     .wrap{padding:36px 18px 70px;}
@@ -239,3 +246,47 @@
     .today-date{font-size:24px;}
     .week-mark .wm-num{font-size:36px;}
   }
+  /* ---------- Nueva versión: menú de calendarios ---------- */
+[hidden]{display:none !important;}
+
+.gantt{grid-template-columns: var(--lab,200px) repeat(var(--weeks,18), 24px); min-width:0;}
+@media(max-width:600px){ .gantt{--lab:150px;} }
+
+.cal-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:16px;}
+.cal-card{background:var(--panel); padding:20px; cursor:pointer; position:relative;}
+.cal-card:hover{background:#FBFAF6;}
+.cal-card h3{font-family:'Fraunces',serif; font-weight:500; font-size:17px; margin:0 0 8px;}
+.cal-card p{margin:2px 0; font-size:13px; color:var(--ink-dim);}
+.cal-card .mini{margin-top:14px; background:none; border:none; color:var(--ink-dim); font-size:12px; text-decoration:underline; cursor:pointer; padding:0; font-family:inherit;}
+.cal-card .mini:hover{color:var(--accent);}
+
+.actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;}
+.danger-zone{margin-top:40px; padding-top:20px; border-top:1px solid var(--line);}
+
+.btn{padding:9px 16px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; font-family:inherit; font-size:13.5px;}
+.btn:hover{opacity:.9;}
+.btn:disabled{opacity:.5; cursor:wait;}
+.btn.ghost{background:none; color:var(--accent);}
+
+.link-btn{background:none; border:none; color:var(--ink-dim); font-family:inherit; font-size:13px; cursor:pointer; padding:0 0 16px; text-decoration:underline;}
+.link-btn:hover{color:var(--ink);}
+
+.panel{margin-top:28px; padding:20px; border:1px solid var(--line); background:var(--panel);}
+.panel h2{font-family:'Fraunces',serif; font-weight:500; font-size:17px; margin:0 0 6px;}
+.hint{color:var(--ink-dim); font-size:12.5px; margin:4px 0 12px;}
+.field-row{display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;}
+.field-row label{display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--ink-dim);}
+.panel input[type=text], .panel input[type=date], .panel input[type=number]{padding:8px 10px; border:1px solid var(--line); font-family:inherit; font-size:14px; background:#fff;}
+.panel input[type=number]{width:90px;}
+
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+.chip{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); padding:4px 10px; font-size:12.5px;}
+.chip button{background:none; border:none; cursor:pointer; color:var(--ink-dim); font-size:14px; padding:0;}
+.chip button:hover{color:var(--accent);}
+
+.pend-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); font-size:13.5px;}
+.pend-row .pend-txt{flex:1; min-width:200px;}
+.pend-row input{width:70px; padding:5px 8px; border:1px solid var(--line); font-family:inherit;}
+.pend-row button{padding:5px 10px; font-size:12.5px; cursor:pointer; font-family:inherit; border:1px solid var(--accent); background:none; color:var(--accent);}
+
+.card-sub{margin:6px 0 0; font-size:12.5px; color:var(--ink-dim);}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Qué toca hoy?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ MENÚ PRINCIPAL ============ -->
+  <section id="viewHome">
+    <div class="hero">
+      <div class="hero-left">
+        <p class="eyebrow">¿Qué toca hoy?</p>
+        <p class="today-date" id="todayDate">—</p>
+        <p class="cycle-status">Tus calendarios académicos, armados con IA a partir de tus sílabos y rúbricas.</p>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>Mis calendarios</h2>
+      <span class="tag" id="calCount"></span>
+    </div>
+    <div class="cal-grid" id="calList"></div>
+
+    <div class="actions">
+      <button class="btn" id="btnNuevoCal" type="button">＋ Nuevo calendario</button>
+    </div>
+
+    <section class="panel" id="formNuevo" hidden>
+      <h2>Nuevo calendario</h2>
+      <div class="field-row">
+        <label>Nombre
+          <input id="nuevoNombre" type="text" placeholder="Ej. Ciclo 2026-II">
+        </label>
+        <label>Inicio de la semana 1
+          <input id="nuevoInicio" type="date">
+        </label>
+        <label>Semanas
+          <input id="nuevoSemanas" type="number" min="1" max="60" value="18">
+        </label>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btnCrearCal" type="button">Crear y subir PDFs</button>
+        <button class="btn ghost" id="btnCancelarCal" type="button">Cancelar</button>
+      </div>
+      <p class="upload-msg" id="nuevoMsg"></p>
+    </section>
+  </section>
+
+  <!-- ============ VISTA DE UN CALENDARIO ============ -->
+  <section id="viewCal" hidden>
+    <button class="link-btn" id="btnVolver" type="button">← Mis calendarios</button>
+
+    <div class="hero">
+      <div class="hero-left">
+        <p class="eyebrow" id="calMeta"></p>
+        <p class="today-date" id="calTitle">—</p>
+        <p class="cycle-status" id="cycleStatus"></p>
+        <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <h2>Agregar cursos</h2>
+      <p class="hint">Sube uno o varios PDFs (sílabo, rúbrica, cronograma). La IA detecta las evaluaciones y las ubica en el calendario.</p>
+      <div class="field-row">
+        <input id="cursoNombre" type="text" placeholder="Nombre del curso (opcional)">
+        <input id="cursoPdf" type="file" accept="application/pdf" multiple>
+        <button class="btn" id="btnAnalizar" type="button">Analizar con IA</button>
+      </div>
+      <p class="hint">Si subes varios PDFs a la vez, cada curso toma el nombre de su archivo.</p>
+      <p class="upload-msg" id="uploadMsg"></p>
+      <div class="chips" id="courseList"></div>
+    </section>
+
+    <section class="panel" id="pendSection" hidden>
+      <h2>Por revisar</h2>
+      <p class="hint">La IA no encontró la semana de estas actividades. Asígnala tú o descártalas.</p>
+      <div id="pendList"></div>
+    </section>
+
+    <div class="empty-note" id="emptyCal">Este calendario aún no tiene cursos. Sube un PDF arriba para empezar.</div>
+
+    <div id="calBody" hidden>
+      <div class="section-title">
+        <h2>Esta semana</h2>
+        <span class="tag" id="thisWeekTag"></span>
+      </div>
+      <p class="section-sub" id="thisWeekSub"></p>
+      <div class="cards" id="thisWeekCards"></div>
+
+      <div class="section-title">
+        <h2>Próxima semana</h2>
+        <span class="tag" id="nextWeekTag"></span>
+      </div>
+      <p class="section-sub" id="nextWeekSub"></p>
+      <div class="cards" id="nextWeekCards"></div>
+
+      <div class="toggle-row">
+        <button class="toggle-btn" id="toggleGanttBtn" type="button">
+          <span id="toggleGanttLabel">Ver cronograma completo</span>
+          <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div id="ganttSection" hidden>
+        <div class="section-title">
+          <h2>Cronograma completo</h2>
+          <span class="tag" id="ganttTag"></span>
+        </div>
+        <div class="gantt-wrap">
+          <div class="gantt" id="ganttGrid"></div>
+          <div class="legend" id="legendBox"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" id="btnIcs" type="button">Descargar calendario (.ics)</button>
+      </div>
+    </div>
+
+    <div class="actions danger-zone">
+      <button class="btn ghost" id="btnDelCal" type="button">Eliminar este calendario</button>
+    </div>
+  </section>
+
+  <footer>¿Qué toca hoy?</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
