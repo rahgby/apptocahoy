@@ -112,6 +112,7 @@
           <h2>Cronograma completo</h2>
           <span class="tag" id="ganttTag"></span>
         </div>
+        <p class="hint">Toca una celda o el nombre de un curso para corregir sus actividades (tipo, nombre y semana).</p>
         <div class="gantt-wrap">
           <div class="gantt" id="ganttGrid"></div>
           <div class="legend" id="legendBox"></div>
@@ -130,6 +131,21 @@
 
   <footer>¿Qué toca hoy?</footer>
 </div>
+
+<!-- ============ EDITOR DE ACTIVIDADES ============ -->
+<dialog id="editDialog" class="dlg">
+  <h2 id="editTitle">Editar actividades</h2>
+  <p class="hint" id="editHint"></p>
+  <div id="editRows"></div>
+  <datalist id="tiposList"></datalist>
+  <p class="upload-msg" id="editMsg"></p>
+  <div class="actions">
+    <button class="btn ghost" id="editAdd" type="button">＋ Agregar actividad</button>
+    <span class="spacer"></span>
+    <button class="btn ghost" id="editCancel" type="button">Cancelar</button>
+    <button class="btn" id="editSave" type="button">Guardar cambios</button>
+  </div>
+</dialog>
 
 <script src="script.js"></script>
 </body>

@@ -185,19 +185,19 @@ function renderCal() {
   }
   renderCards('nextWeekCards', c, nextW, true, 'Sin más semanas.');
 
-  // Cronograma completo
+  // Cronograma completo (cada celda y cada nombre de curso abre el editor)
   $('ganttTag').textContent = `${n} semanas`;
   const grid = $('ganttGrid');
   grid.style.setProperty('--weeks', n);
   let html = `<div class="corner"></div>`;
   for (let w = 1; w <= n; w++) html += `<div class="wk-head ${w === raw ? 'current' : ''}">${w}</div>`;
-  c.courses.forEach(co => {
-    html += `<div class="row-label" title="${esc(co.name)}">${esc(co.name)}</div>`;
+  c.courses.forEach((co, ci) => {
+    html += `<div class="row-label" role="button" tabindex="0" data-edit="${ci}" title="Editar actividades de ${esc(co.name)}">${esc(co.name)}</div>`;
     for (let w = 1; w <= n; w++) {
       const evs = co.events.filter(e => e.w === w);
       const bg = evs.length ? metaDe(evs[0].t).c : null;
       const tip = evs.map(e => metaDe(e.t).l + (e.nombre ? ': ' + e.nombre : '')).join(' + ');
-      html += `<div class="cell ${w === raw ? 'current-col' : ''}" style="${bg ? `background:${bg};` : ''}" title="${esc(tip)}"></div>`;
+      html += `<div class="cell ${w === raw ? 'current-col' : ''}" data-edit="${ci}" data-w="${w}" style="${bg ? `background:${bg};` : ''}" title="${esc(tip || 'Toca para agregar o editar')}"></div>`;
     }
   });
   grid.innerHTML = html;
@@ -366,6 +366,116 @@ $('btnIcs').addEventListener('click', () => {
   a.href = URL.createObjectURL(new Blob([l.join('\r\n')], { type: 'text/calendar' }));
   a.download = (c.name.replace(/[^\w-]+/g, '_') || 'calendario') + '.ics';
   a.click();
+});
+
+/* ---------- Editor de actividades (cronograma completo) ---------- */
+let editCi = null;
+let editRows = [];
+
+function tiposConocidos() {
+  const m = new Map();
+  Object.entries(BASE).forEach(([k, v]) => m.set(k, v.l));
+  cal().courses.forEach(co => co.events.forEach(e => {
+    const k = norm(e.t);
+    if (!m.has(k)) m.set(k, metaDe(e.t).l);
+  }));
+  return [...m.values()];
+}
+
+function openEditor(ci, semana) {
+  const c = cal();
+  const co = c.courses[ci];
+  if (!co) return;
+  editCi = ci;
+  editRows = co.events.map(e => ({
+    tipo: metaDe(e.t).l, nombre: e.nombre || '', w: e.w || '', fecha: e.fecha || null,
+    foco: !!semana && e.w === semana
+  }));
+  // Si tocó una celda vacía, se agrega una fila con esa semana ya escrita
+  if (semana && !editRows.some(r => r.foco)) {
+    editRows.push({ tipo: '', nombre: '', w: semana, fecha: null, foco: true });
+  }
+  $('tiposList').innerHTML = tiposConocidos().map(l => `<option value="${esc(l)}">`).join('');
+  $('editTitle').textContent = co.name;
+  $('editHint').textContent =
+    `Corrige el tipo, el nombre o la semana (1 a ${c.weeks}). Si dejas la semana vacía, la actividad pasa a «Por revisar».`;
+  $('editMsg').textContent = '';
+  renderEditRows();
+  const d = $('editDialog');
+  if (!d.open) d.showModal();
+}
+
+function renderEditRows() {
+  const c = cal();
+  $('editRows').innerHTML = editRows.length ? editRows.map((r, i) => `
+    <div class="edit-row${r.foco ? ' foco' : ''}">
+      <label>Tipo
+        <input type="text" list="tiposList" data-f="tipo" data-i="${i}" value="${esc(r.tipo)}" placeholder="Ej. Práctica calificada">
+      </label>
+      <label>Nombre
+        <input type="text" data-f="nombre" data-i="${i}" value="${esc(r.nombre)}" placeholder="Ej. PC1">
+      </label>
+      <label>Semana
+        <input type="number" min="1" max="${c.weeks}" data-f="w" data-i="${i}" value="${esc(r.w)}">
+      </label>
+      <button type="button" class="mini" data-rm="${i}">Quitar</button>
+    </div>`).join('')
+    : `<p class="hint">Este curso no tiene actividades. Agrega una.</p>`;
+}
+
+$('editRows').addEventListener('input', ev => {
+  const f = ev.target.dataset.f;
+  if (f) editRows[+ev.target.dataset.i][f] = ev.target.value;
+});
+$('editRows').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-rm]');
+  if (!b) return;
+  editRows.splice(+b.dataset.rm, 1);
+  renderEditRows();
+});
+$('editAdd').addEventListener('click', () => {
+  editRows.push({ tipo: '', nombre: '', w: '', fecha: null, foco: false });
+  renderEditRows();
+  const ins = $('editRows').querySelectorAll('input[data-f="tipo"]');
+  if (ins.length) ins[ins.length - 1].focus();
+});
+$('editCancel').addEventListener('click', () => $('editDialog').close());
+
+$('editSave').addEventListener('click', () => {
+  const c = cal();
+  const msg = $('editMsg');
+  const out = [];
+  for (const r of editRows) {
+    const tipo = String(r.tipo).trim();
+    const nombre = String(r.nombre).trim();
+    if (!tipo && !nombre) continue;               // las filas vacías se ignoran
+    let w = null;
+    if (String(r.w).trim() !== '') {
+      w = parseInt(r.w, 10);
+      if (!(w >= 1 && w <= c.weeks)) {
+        msg.textContent = `La semana debe estar entre 1 y ${c.weeks}.`;
+        return;
+      }
+    }
+    out.push({ w, t: norm(tipo), nombre, fecha: r.fecha });
+  }
+  c.courses[editCi].events = out;
+  guardar();
+  $('editDialog').close();
+  renderCal();
+});
+
+$('ganttGrid').addEventListener('click', ev => {
+  const t = ev.target.closest('[data-edit]');
+  if (t) openEditor(+t.dataset.edit, t.dataset.w ? +t.dataset.w : null);
+});
+$('ganttGrid').addEventListener('keydown', ev => {
+  if (ev.key !== 'Enter' && ev.key !== ' ') return;
+  const t = ev.target.closest('[data-edit]');
+  if (t) {
+    ev.preventDefault();
+    openEditor(+t.dataset.edit, t.dataset.w ? +t.dataset.w : null);
+  }
 });
 
 /* ---------- Inicio ---------- */
